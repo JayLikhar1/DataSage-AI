@@ -1,0 +1,154 @@
+{
+  "theme_and_archetype": {
+    "domain": "Enterprise AI Analytics SaaS",
+    "theme": "Dark",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Archetype 5 (Jewel/Mood) fusion",
+    "description": "A dense, high-performance 'Control Room' aesthetic. Combines absolute functional clarity with premium enterprise execution. Avoids all generic AI tropes (purple gradients, soft blobs). Uses sharp 1px borders, deep obsidian backgrounds, and high-contrast Signal Orange solely for critical data highlights."
+  },
+  "typography": {
+    "anti_default_rule": "Strictly NO Inter, Roboto, or Space Grotesk.",
+    "fonts": {
+      "headings": {
+        "family": "Chivo",
+        "weights": ["400", "700", "900"],
+        "usage": "Use tight tracking (tracking-tight or tracking-tighter) for all headings > 32px. Never default to generic bold."
+      },
+      "body": {
+        "family": "IBM Plex Sans",
+        "weights": ["400", "500"],
+        "usage": "Standard UI text, paragraphs, sidebars."
+      },
+      "mono": {
+        "family": "IBM Plex Mono",
+        "weights": ["400", "500", "600"],
+        "usage": "KPI numbers, table data, timestamps, agent logs, code snippets."
+      }
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "kpi_value": "font-mono text-3xl sm:text-4xl tracking-tight",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "labels": "text-xs font-mono tracking-[0.2em] uppercase text-muted-foreground"
+    }
+  },
+  "color_palette": {
+    "strategy": "Structural grayscale with single high-energy accent. Colors are functional, not decorative.",
+    "css_variables": {
+      "--background": "0 0% 4%",
+      "--foreground": "0 0% 98%",
+      "--card": "0 0% 7%",
+      "--card-foreground": "0 0% 98%",
+      "--popover": "0 0% 7%",
+      "--popover-foreground": "0 0% 98%",
+      "--primary": "16 100% 50%",
+      "--primary-foreground": "0 0% 100%",
+      "--secondary": "0 0% 12%",
+      "--secondary-foreground": "0 0% 98%",
+      "--muted": "0 0% 12%",
+      "--muted-foreground": "0 0% 60%",
+      "--accent": "0 0% 12%",
+      "--accent-foreground": "0 0% 98%",
+      "--destructive": "0 84% 60%",
+      "--destructive-foreground": "0 0% 98%",
+      "--border": "0 0% 15%",
+      "--input": "0 0% 15%",
+      "--ring": "16 100% 50%",
+      "--radius": "0px"
+    },
+    "tailwind_tokens": {
+      "bg_base": "bg-[#0A0A0A]",
+      "bg_surface": "bg-[#121212]",
+      "border_color": "border-[#262626]",
+      "accent_orange": "text-[#FF4500] bg-[#FF4500]",
+      "data_neutral": "#E1DEC8"
+    }
+  },
+  "spacing_and_layout": {
+    "universal_rules": [
+      "Use 'Grid Borders / Technical Look'. Expose the skeleton.",
+      "No drop shadows on cards. Use 1px solid borders (`border-border`) and background color contrast to define hierarchy.",
+      "Zero border radius (`rounded-none` or max `rounded-sm`) for a strict, architectural feel."
+    ],
+    "modes": {
+      "marketing_landing": {
+        "grid": "grid-cols-1 md:grid-cols-12 gap-8",
+        "spacing": "Generous. py-24 to py-32 for sections.",
+        "style": "Asymmetric bento grid, overlapping text, massive typography. High visual tension."
+      },
+      "dashboard_workspace": {
+        "grid": "grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-px bg-border",
+        "spacing": "Dense. p-4 or p-6 internally. Use gap-px with a border-colored background to create perfect 1px grid lines between widgets.",
+        "style": "Every pixel utilized. Control Room dense pattern. H-full on children."
+      }
+    }
+  },
+  "chart_guidelines": {
+    "library": "Recharts (wrapped in Shadcn Chart components)",
+    "aesthetic": "Minimalist, Data-Tufte inspired.",
+    "rules": [
+      "No solid fill gradients under line charts. Use stroke only.",
+      "Gridlines must be dashed and very faint (e.g., stroke-dasharray='3 3' stroke='#333').",
+      "Axes: Hide axis lines, keep only ticks/labels in monospace font.",
+      "Series colors: Use muted bone/white (#E1DEC8) for standard data.",
+      "Anomalies: Highlight ONLY anomalies with bright primary (#FF4500) dots or distinct marker shapes.",
+      "Forecast Bands: Use a highly transparent white/grey block (fill-opacity=0.1) to represent confidence intervals, with dashed line for the projection."
+    ]
+  },
+  "page_layouts": {
+    "landing_page": {
+      "hero": "Asymmetric layout. Massive H1 on the left. The 'landing_hero_abstract' image on the right or spanning full width with a bg-black/40 overlay. Do NOT center everything.",
+      "features": "Bento box grid using 1px borders. Text alignment should be left.",
+      "agent_showcase": "A 'terminal' style section demonstrating the AI chat capabilities with monospace typography."
+    },
+    "auth_pages": {
+      "layout": "Split screen. Left side: Login form, stark, minimal. Right side: 'anomaly_texture_bg' image covering the height.",
+      "form": "Shadcn inputs with square corners, no ring offset, sharp focus states."
+    },
+    "upload_page": {
+      "layout": "Centered, brutalist drag-and-drop zone. Massive dashed border (border-2 border-dashed border-border), with a mono-spaced icon and minimal instructions."
+    },
+    "dashboard_workspace": {
+      "layout": "Three-pane layout.",
+      "left_sidebar": "Thin, icon-based navigation (phosphor icons).",
+      "main_content": "Dense dashboard. Top row: KPI sparkline cards. Middle: Multi-chart bento grid. Bottom: Data table with inline highlights.",
+      "right_sidebar": "Chat-with-dataset AI assistant panel. Distinct background color (e.g., bg-[#050505]) to separate from data workspace. Sticky at the bottom for input."
+    },
+    "dataset_history": {
+      "layout": "A dense, spreadsheet-like table using Shadcn Table. Monospace timestamps, right-aligned metrics, clear row hover states (hover:bg-white/5)."
+    }
+  },
+  "interactive_motion": {
+    "hover_states": "Hard cuts or fast transitions (0.15s). No slow, floaty animations.",
+    "buttons": "Invert colors on hover. E.g., Primary button defaults to bg-primary text-white, on hover becomes bg-white text-primary.",
+    "loading_states": "Instead of spinners, use an ASCII or monospace text loading sequence (e.g., '[ ANALYZING ... ]')."
+  },
+  "component_rules": {
+    "shadcn": [
+      "Strip out all rounded corners (change to rounded-none).",
+      "Remove standard box shadows.",
+      "Use Phosphor Icons (install via `@phosphor-icons/react`) for sharp, technical look."
+    ],
+    "custom_elements": [
+      "AI Chat Messages: User message is standard font. AI message is monospace to feel like raw data output."
+    ]
+  },
+  "media_urls": {
+    "landing_hero_abstract": "https://static.prod-images.emergentagent.com/jobs/feda03b2-9305-475b-8e6f-4a03622dcb83/images/101ff347285c8c0396c25cc71b793cca7c2bbef7a0427c8887b9c1b34f4dc5bb.png",
+    "anomaly_texture_bg": "https://static.prod-images.emergentagent.com/jobs/feda03b2-9305-475b-8e6f-4a03622dcb83/images/c3cbadc59959b7def3a61b53ce994b38e1707f4575c86732725e1354e51aa8e7.png",
+    "server_room_dark": "https://images.pexels.com/photos/17323801/pexels-photo-17323801.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "instructions_to_main_agent": [
+    "1. Do not ask clarifying questions to the user. Proceed with full implementation based on these rules.",
+    "2. All pages/components MUST be built using raw HTML elements or heavily modified Shadcn components.",
+    "3. Set Tailwind's config CSS variables precisely as listed in 'color_palette.css_variables'.",
+    "4. For icons, run `yarn add @phosphor-icons/react` and use it exclusively.",
+    "5. For charts, use `recharts` and style them strictly according to 'chart_guidelines'. No default tooltips; match the brutalist aesthetic.",
+    "6. Build a fully responsive sidebar chat interface that simulates streaming AI responses.",
+    "7. Do NOT use default rounded borders anywhere. Enforce zero border-radius (`rounded-none`).",
+    "8. Ensure the landing page uses the 'landing_hero_abstract' image creatively with max 50% opacity overlay if text sits on it.",
+    "9. Add `data-testid` to ALL interactive elements (buttons, inputs, links, chart points).",
+    "10. Ensure typography scales are strictly followed. Do not use text-7xl or larger."
+  ]
+}

@@ -1,0 +1,2 @@
+/* App-level CSS (intentionally minimal — Tailwind drives most styles). */
+.App { min-height: 100vh; background: #0A0A0A; color: #fafafa; }
