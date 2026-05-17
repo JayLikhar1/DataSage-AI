@@ -4,6 +4,43 @@ An AI-powered data analysis platform that lets you upload datasets (CSV/XLSX/JSO
 
 ---
 
+## Screenshots
+
+### Landing Page
+![Landing](images/Screenshot%202026-05-17%20131439.png)
+
+### Sign Up
+![Signup](images/Screenshot%202026-05-17%20131501.png)
+
+### Workspace
+![Workspace](images/Screenshot%202026-05-17%20131521.png)
+
+### Upload Dataset
+![Upload](images/Screenshot%202026-05-17%20131531.png)
+
+### Analyzing Dataset
+![Analyzing](images/Screenshot%202026-05-17%20131552.png)
+
+### Dashboard — Executive Summary & KPIs
+![Dashboard](images/Screenshot%202026-05-17%20131618.png)
+
+### AI Insights & Charts
+![Insights](images/Screenshot%202026-05-17%20131631.png)
+
+### Cleaning Suggestions
+![Cleaning](images/Screenshot%202026-05-17%20131702.png)
+
+### Dataset Preview
+![Preview](images/Screenshot%202026-05-17%20131741.png)
+
+### Chat with Dataset
+![Chat](images/Screenshot%202026-05-17%20131938.png)
+
+### Dataset History
+![History](images/Screenshot%202026-05-17%20131950.png)
+
+---
+
 ## Tech Stack
 
 - **Frontend** — React 19, Tailwind CSS, shadcn/ui, Recharts
@@ -48,11 +85,11 @@ ollama pull qwen2.5:0.5b
 ```bash
 cd backend
 
-# Create .env file
-cp .env.example .env   # or create manually (see below)
-
 # Install dependencies
 pip install -r requirements.txt
+
+# Create .env file
+cp .env.example .env   # or create manually (see below)
 
 # Start the server
 python -m uvicorn server:app --host 0.0.0.0 --port 8001 --reload
@@ -67,9 +104,9 @@ JWT_SECRET=your-secret-key-here
 JWT_ALGORITHM=HS256
 JWT_EXPIRE_HOURS=168
 CORS_ORIGINS=http://localhost:3000
+UPLOAD_DIR=./uploads
+MAX_UPLOAD_MB=50
 ```
-
-> `EMERGENT_LLM_KEY` is not required — the app uses local Ollama.
 
 ### 3. Frontend
 
@@ -106,11 +143,12 @@ The app will open at **http://localhost:3000**.
 │   ├── pdf_report.py       # PDF export
 │   └── emergentintegrations/
 │       └── llm/chat.py     # Ollama shim (replaces cloud LLM)
-└── frontend/
-    └── src/
-        ├── pages/          # Login, Signup, Upload, Workspace, History
-        ├── components/     # ChartCard, ChatPanel, KpiGrid, Layout
-        └── lib/            # API client, auth context
+├── frontend/
+│   └── src/
+│       ├── pages/          # Login, Signup, Upload, Workspace, History
+│       ├── components/     # ChartCard, ChatPanel, KpiGrid, Layout
+│       └── lib/            # API client, auth context
+└── images/                 # Screenshots
 ```
 
 ---
@@ -118,5 +156,5 @@ The app will open at **http://localhost:3000**.
 ## Notes
 
 - The `emergentintegrations` package (original cloud LLM) is replaced by a local Ollama shim in `backend/emergentintegrations/llm/chat.py`
-- PostHog analytics errors in the browser console are harmless — blocked by ad blockers
 - MongoDB must be running before starting the backend
+- No API keys required — fully local setup
